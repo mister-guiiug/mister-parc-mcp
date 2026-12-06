@@ -1,4 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>mister-guiiug/dev-pwa-config//renovate/default.json"]
+  "extends": ["github>mister-guiiug/dev-pwa-config//renovate/default.json"],
+  "packageRules": [
+    {
+      "description": "Python reste en 3.14 : Horizon, qui héberge le serveur, ne construit pas au-delà. La montée en 3.15 (#9, 21/11/2026) a fait échouer tous les déploiements jusqu'au 06/12 : « Python request 3.15 from .python-version is incompatible with requires-python >=3.15.2 ». Lever cette règle quand Horizon construira la 3.15, en le vérifiant d'abord par un aperçu de PR.",
+      "matchDepNames": ["python"],
+      "allowedVersions": "<3.15"
+    }
+  ]
 }
